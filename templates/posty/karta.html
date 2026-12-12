@@ -1,0 +1,1 @@
+<article class="card p-3 mb-3"><strong>{{ post.autor.username }}</strong><small>{{ post.dodano }} · {{ post.get_widocznosc_display }}</small><p style="white-space:pre-wrap">{{ post.tresc }}</p>{% if post.zdjecie %}<img class="img-fluid" src="{% url 'post_zdjecie' post.pk %}" alt="Zdjęcie posta">{% endif %}<a href="{% url 'post' post.pk %}">Otwórz post</a></article>

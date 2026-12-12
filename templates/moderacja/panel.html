@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Zgłoszenia</h1>{% for z in zgloszenia %}<p><a href="{% url 'zgloszenie' z.pk %}">{{ z.rodzaj }} · {{ z.status }} · {{ z.dodano }}</a></p>{% endfor %}<h2>Historia działań</h2>{% for d in historia %}<p>{{ d.moderator.username }} · {{ d.akcja }} · {{ d.dodano }}</p>{% endfor %}{% endblock %}
