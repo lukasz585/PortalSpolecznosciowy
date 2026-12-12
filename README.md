@@ -1,4 +1,4 @@
-# Portal społecznościowy 
+# Portal społecznościowy v0.4
 
 Python 3.12+, Django 5.2 LTS (docelowo), SQLite. Wypakuj na kopię projektu, zachowując db.sqlite3, media i venv. W aktywnym venv: `py -m pip install -r requirements.txt`, `py manage.py migrate`, `py manage.py test`, `py manage.py runserver`.
 
@@ -58,3 +58,8 @@ Wgraj kod do prywatnego repozytorium Git, utwórz Blueprint z render.yaml. Rende
 
 ### Weryfikacja v0.3
 38 testów na Django z archiwum użytkownika, brak brakujących migracji, check --deploy bez ostrzeżeń w lokalnej konfiguracji produkcyjnej. Nie zweryfikowano Django 5.2, Render ani przeglądarki. Funkcje opcjonalne (WebSockets, REST, powiadomienia) nie są częścią wydania. Wcześniejszy opis ograniczeń v0.2 ma charakter historyczny.
+
+
+## Aktualizacja v0.4 – PostgreSQL
+Lokalnie nadal SQLite. Na Render wymagane DATABASE_URL (wewnętrzny URL PostgreSQL). Blueprint tworzy bazę portal-db i przekazuje połączenie. Dla istniejącego ręcznie utworzonego Web Service utwórz PostgreSQL w tym samym regionie, ustaw DATABASE_URL w Environment, Start Command na `bash start.sh`, zachowaj dotychczasowy DJANGO_SECRET_KEY i DJANGO_DEBUG=0. Ustaw DEMO_PASSWORD na własne silne hasło (min. 10 znaków) przed wdrożeniem; skrypt tworzy cztery konta tylko jeśli nie istnieją. Po pierwszym wdrożeniu usuń DEMO_PASSWORD z Environment. Nie zmienia to istniejących haseł. Nie publikuj sekretów.
+Nowa baza jest pusta: dotychczasowe dane SQLite nie są przenoszone. Media nadal są nietrwałe na darmowym hostingu. Darmowa baza może wygasnąć zgodnie z warunkami Render.

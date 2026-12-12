@@ -88,6 +88,15 @@ DATABASES = {
 }
 
 
+# Render uses persistent PostgreSQL; local development retains SQLite.
+DATABASE_URL = os.environ.get('DATABASE_URL')
+if DATABASE_URL:
+    import dj_database_url
+    DATABASES['default'] = dj_database_url.parse(DATABASE_URL, conn_max_age=60, conn_health_checks=True)
+elif os.environ.get('RENDER') == 'true':
+    raise RuntimeError('Brak DATABASE_URL: podłącz PostgreSQL w Render.')
+
+
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 

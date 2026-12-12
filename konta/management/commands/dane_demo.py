@@ -1,10 +1,11 @@
 from django.core.management.base import BaseCommand, CommandError
-from django.conf import settings
+from django.db import transaction
 from konta.models import User
 from posty.models import Post
 import os
 class Command(BaseCommand):
     help='Tworzy konta demonstracyjne i posty. Wymaga DEMO_PASSWORD.'
+    @transaction.atomic
     def handle(self,*args,**kwargs):
         password=os.environ.get('DEMO_PASSWORD','')
         if len(password)<10: raise CommandError('Ustaw DEMO_PASSWORD (minimum 10 znaków).')
