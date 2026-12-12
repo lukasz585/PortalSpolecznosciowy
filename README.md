@@ -1,4 +1,4 @@
-# Portal społecznościowy v0.3
+# Portal społecznościowy 
 
 Python 3.12+, Django 5.2 LTS (docelowo), SQLite. Wypakuj na kopię projektu, zachowując db.sqlite3, media i venv. W aktywnym venv: `py -m pip install -r requirements.txt`, `py manage.py migrate`, `py manage.py test`, `py manage.py runserver`.
 
